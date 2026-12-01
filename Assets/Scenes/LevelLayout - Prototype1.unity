@@ -869,8 +869,8 @@ Transform:
   m_GameObject: {fileID: 14330499}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -80.2, y: 23.5, z: -19.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -80.2, y: 19.5043, z: -19.5}
+  m_LocalScale: {x: 1, y: 0.7336, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1010317278}
@@ -25791,7 +25791,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 453266909}
+  m_Mesh: {fileID: 1677104624}
 --- !u!33 &644808060
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -44078,8 +44078,8 @@ Transform:
   m_GameObject: {fileID: 987900888}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -80.2, y: 23.57191, z: 7.2523}
-  m_LocalScale: {x: 1, y: 0.9952177, z: 6.359036}
+  m_LocalPosition: {x: -80.2, y: 19.5828, z: 21.1927}
+  m_LocalScale: {x: 1, y: 0.72929555, z: 0.78304774}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1010317278}
@@ -84512,7 +84512,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1489786251}
+  m_Mesh: {fileID: 1894136328}
 --- !u!33 &1754529073
 MeshFilter:
   m_ObjectHideFlags: 10
