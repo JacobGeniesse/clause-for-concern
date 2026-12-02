@@ -69,7 +69,7 @@ public class StunGun : MonoBehaviour
     private void Shoot()
     {
         StunProjectile shot = null;
-        if(AudioManager.Instance != null)
+        if(AudioManager.Instance != null && shotSFX != null && shotSFX.Length > 0)
         {
             AudioManager.Instance.PlaySFX(shotSFX[Random.Range(0, shotSFX.Length)], 0.5f);
         }
