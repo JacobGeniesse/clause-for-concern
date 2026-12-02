@@ -27,9 +27,17 @@ public class TaskInteractable : MonoBehaviour, IInteractable
         {
             playerTrans = GameObject.Find("PlayerBody").GetComponent<Transform>();
         }
-        if (fadeScreen == null)
+        if (fadeScreen == null) // checks if its assigned
         {
-            playerTrans = GameObject.Find("FadeScreen").GetComponent<Transform>();
+            GameObject fadeObj = GameObject.Find("FadeScreen"); // assigns the fade screen objt
+            if (fadeObj != null)
+            {
+                fadeScreen = fadeObj.GetComponent<CanvasGroup>(); // if assigned get the canvas group 
+            }
+            if (fadeScreen == null)
+            {
+                Debug.LogWarning("No FadeScreen with a CanvasGroup in scene! Tasks will complete without fading.");
+            }
         }
     }
 
