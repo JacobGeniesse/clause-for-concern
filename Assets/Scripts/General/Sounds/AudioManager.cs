@@ -65,7 +65,9 @@ public class AudioManager : MonoBehaviour
     {
         audioRange = Mathf.Pow(soundObjectPrefab.GetComponent<AudioSource>().maxDistance, 2);
 
-        playerTrans = GameObject.Find("PlayerBody").GetComponent<Transform>();
+        // Check if there's a player in the scene first, to avoid throwing an error on the title screen
+        if (GameObject.Find("PlayerBody") != null)
+            playerTrans = GameObject.Find("PlayerBody").GetComponent<Transform>();
 
         // Play the initial background music on start
         if (backgroundMusic != null)

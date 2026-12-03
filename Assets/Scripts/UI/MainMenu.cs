@@ -23,6 +23,10 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject confirmFile2Deletion;
     [SerializeField] private GameObject confirmFile3Deletion;
     [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private GameObject devCredits;
+    [SerializeField] private GameObject soundCredits;
+    [SerializeField] private GameObject soundCreditsPg1;
+    [SerializeField] private GameObject soundCreditsPg2;
     
 
     [SerializeField] private Button loadFile1Button;
@@ -63,6 +67,12 @@ public class MainMenu : MonoBehaviour
         keyboardButtonBackground.SetActive(true);
         controllerBindings.SetActive(false);
         controllerButtonBackground.SetActive(false);
+
+        // Have the dev credits be active first, and the first page of the sound credits be active first
+        devCredits.SetActive(true);
+        soundCredits.SetActive(false);
+        soundCreditsPg1.SetActive(true);
+        soundCreditsPg2.SetActive(false);
 
         // Enable the load and delete file buttons only if a save file exists already for them
         CheckFile1Button();
@@ -191,6 +201,30 @@ public class MainMenu : MonoBehaviour
     {
         creditsPanel.SetActive(false);
         mainMenuPanel.SetActive(true);
+    }
+
+    public void SwitchToSoundCredits()
+    {
+        devCredits.SetActive(false);
+        soundCredits.SetActive(true);
+    }
+
+    public void SwitchToDevCredits()
+    {
+        devCredits.SetActive(true);
+        soundCredits.SetActive(false);
+    }
+
+    public void SwitchToSoundCreditsPg2()
+    {
+        soundCreditsPg1.SetActive(false);
+        soundCreditsPg2.SetActive(true);
+    }
+
+    public void SwitchToSoundCreditsPg1()
+    {
+        soundCreditsPg1.SetActive(true);
+        soundCreditsPg2.SetActive(false);
     }
 
     public void StartGame()
