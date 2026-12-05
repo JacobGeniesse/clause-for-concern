@@ -240,7 +240,9 @@ MonoBehaviour:
   projectileSpeed: 25
   fireCooldown: 0
   canShoot: 1
-  shotSFX: []
+  shotSFX:
+  - {fileID: 8300000, guid: ef4a301f08dfe7c4d8dbdd9cfb31e5f6, type: 3}
+  - {fileID: 8300000, guid: 1e5b215e1fed9824581efc50964ec8ea, type: 3}
 --- !u!114 &4634188580408802509
 MonoBehaviour:
   m_ObjectHideFlags: 0
