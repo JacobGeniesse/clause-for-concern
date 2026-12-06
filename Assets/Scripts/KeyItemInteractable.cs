@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 // Requires a key item. InteractPop-up is the prompt. DialogPop-up shows the dialog.
@@ -143,6 +144,33 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
         return false;
     }
 
+    private void RemoveItem()
+    {
+        if (inventory == null)
+        {
+            inventory = PlayerInventory.Instance;
+            if (inventory == null)
+            {
+                inventory = FindAnyObjectByType<PlayerInventory>();
+            }
+        }
+
+        if (inventory == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < inventory.KeyItems.Count; i++)
+        {
+            KeyItem held = inventory.KeyItems[i];
+            if (held != null && held.name == requiredKeyName)
+            {
+                inventory.RemoveKeyItem(held);
+                return;
+            }
+        }
+    }
+
     void ShowDialog(string message)
     {
         showingDialog = true;
@@ -164,7 +192,9 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
             yield return new WaitForSeconds(removeDelay);
         }
 
-        if(removeObject == true)
+        RemoveItem();
+
+        if (removeObject == true)
         {
             gameObject.SetActive(false);
         }

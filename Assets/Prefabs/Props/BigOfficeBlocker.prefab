@@ -41,6 +41,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3848629585891765587}
     m_Modifications:
+    - target: {fileID: 9923586369318683, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9923586369318683, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.178
+      objectReference: {fileID: 0}
+    - target: {fileID: 9923586369318683, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.029
+      objectReference: {fileID: 0}
+    - target: {fileID: 2329199644184647044, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.021
+      objectReference: {fileID: 0}
+    - target: {fileID: 2329199644184647044, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.076
+      objectReference: {fileID: 0}
     - target: {fileID: 5334460745928268149, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.158001
@@ -86,7 +106,8 @@ PrefabInstance:
       value: OfficeBlockade (4)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2176883084113103932, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: efd7fc5a3c687ca42a0b4c40c9421c5e, type: 3}
