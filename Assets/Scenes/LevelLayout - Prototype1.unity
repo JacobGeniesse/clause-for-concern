@@ -35872,10 +35872,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2826267734284877186, guid: 26a915d6f4efa0d49ab9921909aeec03, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4556899627557906747, guid: 26a915d6f4efa0d49ab9921909aeec03, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5049123413511743593, guid: 26a915d6f4efa0d49ab9921909aeec03, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1124876373}
     - target: {fileID: 5300811363467770900, guid: 26a915d6f4efa0d49ab9921909aeec03, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -59005,6 +59013,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4634188580408802509, guid: 001434d79942b9f4b84806d7f3ccec9b, type: 3}
+      propertyPath: ammoCount
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6611432329126956421, guid: 001434d79942b9f4b84806d7f3ccec9b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.138921
