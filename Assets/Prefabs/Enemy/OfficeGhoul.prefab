@@ -68,7 +68,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OGAttacks
   attackCol: {fileID: 3773629806145708939}
-  damageAmount: 10
+  damageAmount: 20
   grabLength: 2
   graceLength: 1.5
   lungeDuration: 1

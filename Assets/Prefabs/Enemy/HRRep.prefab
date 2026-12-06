@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HRAttacks
   attacking: 0
-  damage: 20
+  damage: 40
   attackCol: {fileID: 6227727170849794357}
   pushForce: 50
   pushDuration: 0.25

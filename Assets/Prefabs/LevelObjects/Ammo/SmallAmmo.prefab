@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   itemType: 0
   amount: 2
-  description: Small Box of Staples
+  description: Partially reload the stapler
 --- !u!135 &5120028904187362354
 SphereCollider:
   m_ObjectHideFlags: 0

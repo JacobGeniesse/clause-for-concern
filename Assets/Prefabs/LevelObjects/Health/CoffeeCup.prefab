@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   itemType: 1
   amount: 30
-  description: Cup of Coffee
+  description: Cup of Coffee (30 Health)
 --- !u!135 &1740984367760057474
 SphereCollider:
   m_ObjectHideFlags: 0

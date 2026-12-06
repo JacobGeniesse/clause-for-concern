@@ -81,6 +81,8 @@ public class PlayerInventory : MonoBehaviour
     // Call this function to use items from the item inventory
     public void UseItems(StandardItem item)
     {
+        Debug.Log(item + "Was Used");
+
         if (item == null || !standardItemInventory.Contains(item))
         {
             return;

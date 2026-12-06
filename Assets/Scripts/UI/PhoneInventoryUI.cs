@@ -142,6 +142,9 @@ public class PhoneInventoryUI : MonoBehaviour
         }
 
         StandardItem captured = item;
+        Debug.Log(inventory != null);
+
+
         button.onClick.AddListener(() =>
         {
             if (inventory != null)
