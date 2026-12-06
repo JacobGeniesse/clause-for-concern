@@ -13,6 +13,9 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
     [TextArea(2, 4)]
     public string noKeyDialog;
 
+    [TextArea(2, 4)]
+    public string finishedDialog;
+
     [Header("Required Key")]
     [Tooltip("Must match the keyName on the KeyItemPickup the player collects")]
     public string requiredKeyName;
@@ -31,6 +34,10 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
     TextMeshProUGUI dialogLabel;
     bool showingDialog;
     bool removing;
+    [SerializeField] private bool removeObject;
+    bool claimedItem = false;
+
+    private IReward resultScript;
 
     void Start()
     {
@@ -45,6 +52,8 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
         dialogLabel = dialogPopup.GetComponentInChildren<TextMeshProUGUI>(true);
         dialogPopup.SetActive(false);
         playerTrans = GameObject.Find("PlayerBody")?.transform;
+
+        resultScript = GetComponent<IReward>();
     }
 
     void Update()
@@ -68,6 +77,12 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if(claimedItem == true)
+        {
+            ShowDialog(finishedDialog);
+            return;
+        }
+
         if (removing)
         {
             return;
@@ -80,6 +95,12 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
         }
 
         bool hasKey = HasRequiredKey();
+
+        if(hasKey == true && resultScript != null)
+        {
+            resultScript.Reward();
+        }
+
         ShowDialog(hasKey ? hasKeyDialog : noKeyDialog);
         if (!hasKey)
         {
@@ -143,6 +164,13 @@ public class KeyItemInteractable : MonoBehaviour, IInteractable
             yield return new WaitForSeconds(removeDelay);
         }
 
-        gameObject.SetActive(false);
+        if(removeObject == true)
+        {
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            claimedItem = true;
+        }
     }
 }

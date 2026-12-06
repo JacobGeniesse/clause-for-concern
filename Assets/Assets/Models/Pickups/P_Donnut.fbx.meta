@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: m_Donnut
-    second: {fileID: 2100000, guid: 426037d0fbfa73444a953faf996a1209, type: 2}
+    second: {fileID: 2100000, guid: 785d4d820a889f54d83e776393d100a5, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
