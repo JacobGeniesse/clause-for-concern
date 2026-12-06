@@ -51,8 +51,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.85, y: 2, z: 1.283303}
-  m_Center: {x: -0.049999952, y: 0, z: -0.14165151}
+  m_Size: {x: 2.4794211, y: 2, z: 1.283303}
+  m_Center: {x: -0.23528928, y: 0, z: -0.14165151}
 --- !u!1 &8871514746000541227
 GameObject:
   m_ObjectHideFlags: 0
@@ -277,7 +277,8 @@ PrefabInstance:
       value: M_OfficeChair
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7443901026668271582, guid: 4c888b930033c6d48a5421c618939d74, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c888b930033c6d48a5421c618939d74, type: 3}
