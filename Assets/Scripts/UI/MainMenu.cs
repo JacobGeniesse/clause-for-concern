@@ -9,6 +9,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject settingsMenuPanel;
     [SerializeField] private GameObject startMenuPanel;
+    [SerializeField] private GameObject startPanelButtons;
     [SerializeField] private GameObject controllerMenuPanel;
     [SerializeField] private GameObject volumeMenuPanel;
     [SerializeField] private GameObject cameraMenuPanel;
@@ -62,6 +63,9 @@ public class MainMenu : MonoBehaviour
         confirmFile3Deletion.SetActive(false);
         creditsPanel.SetActive(false);
 
+        // Have the start pannel buttons be active first
+        startPanelButtons.SetActive(true);
+
         // Have the keyboard bindings be active first
         keyboardBindings.SetActive(true);
         keyboardButtonBackground.SetActive(true);
@@ -84,153 +88,9 @@ public class MainMenu : MonoBehaviour
     {
         Application.Quit();
     }
-
-    public void SwitchToSettings()
-    {
-        mainMenuPanel.SetActive(false);
-        settingsMenuPanel.SetActive(true);
-    }
-
-    public void SwitchFromSettings()
-    {
-        settingsMenuPanel.SetActive(false);
-        mainMenuPanel.SetActive(true);
-    }
-
-    public void SwitchToStart()
-    {
-        mainMenuPanel.SetActive(false);
-        startMenuPanel.SetActive(true);
-    }
-
-    public void SwitchFromStart()
-    {
-        startMenuPanel.SetActive(false);
-        mainMenuPanel.SetActive(true);
-    }
-
-    public void SwitchToController()
-    {
-        settingsMenuPanel.SetActive(false);
-        controllerMenuPanel.SetActive(true);
-    }
-
-    public void SwitchFromController()
-    {
-        controllerMenuPanel.SetActive(false);
-        settingsMenuPanel.SetActive(true);
-    }
-
-    public void SwitchToVolume()
-    {
-        settingsMenuPanel.SetActive(false);
-        volumeMenuPanel.SetActive(true);
-    }
-
-    public void SwitchFromVolume()
-    {
-        volumeMenuPanel.SetActive(false);
-        settingsMenuPanel.SetActive(true);
-    }
-
-    public void SwitchToCamera()
-    {
-        settingsMenuPanel.SetActive(false);
-        cameraMenuPanel.SetActive(true);
-    }
-
-    public void SwitchFromCamera()
-    {
-        cameraMenuPanel.SetActive(false);
-        settingsMenuPanel.SetActive(true);
-    }
-
-    public void SwitchToKeyboardBindings()
-    {
-        keyboardBindings.SetActive(true);
-        keyboardButtonBackground.SetActive(true);
-        controllerBindings.SetActive(false);
-        controllerButtonBackground.SetActive(false);
-    }
-
-    public void SwitchToControllerBindings()
-    {
-        controllerBindings.SetActive(true);
-        controllerButtonBackground.SetActive(true);
-        keyboardBindings.SetActive(false);
-        keyboardButtonBackground.SetActive(false);
-    }
-
-    public void OpenFileLoadPanel()
-    {
-        fileLoadPanel.SetActive(true);
-    }
-
-    public void CloseFileLoadPanel()
-    {
-        fileLoadPanel.SetActive(false);
-    }
-
-    public void OpenNewGamePanel()
-    {
-        newGamePanel.SetActive(true);
-    }
-
-    public void CloseNewGamePanel()
-    {
-        newGamePanel.SetActive(false);
-    }
-
-    public void OpenDeleteGamePanel()
-    {
-        deleteFilePanel.SetActive(true);
-    }
-
-    public void CloseDeleteGamePanel()
-    {
-        deleteFilePanel.SetActive(false);
-    }
-
-    public void SwitchToCredits()
-    {
-        mainMenuPanel.SetActive(false);
-        creditsPanel.SetActive(true);
-    }
-
-    public void SwitchFromCredits()
-    {
-        creditsPanel.SetActive(false);
-        mainMenuPanel.SetActive(true);
-    }
-
-    public void SwitchToSoundCredits()
-    {
-        devCredits.SetActive(false);
-        soundCredits.SetActive(true);
-    }
-
-    public void SwitchToDevCredits()
-    {
-        devCredits.SetActive(true);
-        soundCredits.SetActive(false);
-    }
-
-    public void SwitchToSoundCreditsPg2()
-    {
-        soundCreditsPg1.SetActive(false);
-        soundCreditsPg2.SetActive(true);
-    }
-
-    public void SwitchToSoundCreditsPg1()
-    {
-        soundCreditsPg1.SetActive(true);
-        soundCreditsPg2.SetActive(false);
-    }
-
+   
     public void StartGame()
     {
-        // Eventually change this to also set all savable data to starting values
-        // Also change this to load the main game scene when that gets implemented
         SceneManager.LoadScene(1, LoadSceneMode.Single);
     }
 
@@ -276,60 +136,16 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    public void SetSaveFileId1()
+    public void SetSaveFileId(int id)
     {
-        saveDataManager.fileId = 0;
+        saveDataManager.fileId = id;
     }
-
-    public void SetSaveFileId2()
+    
+    public void SetNewGame(bool newGame)
     {
-        saveDataManager.fileId = 1;
+        saveDataManager.newGame = newGame;
     }
-
-    public void SetSaveFileId3()
-    {
-        saveDataManager.fileId = 2;
-    }
-
-    public void SetNewGame()
-    {
-        saveDataManager.newGame = true;
-    }
-
-    public void ResetNewGame()
-    {
-        saveDataManager.newGame = false;
-    }
-
-    public void ShowFile1Deletion()
-    {
-        confirmFile1Deletion.SetActive(true);
-    }
-
-    public void CloseFile1Deletion()
-    {
-        confirmFile1Deletion.SetActive(false);
-    }
-
-    public void ShowFile2Deletion()
-    {
-        confirmFile2Deletion.SetActive(true);
-    }
-
-    public void CloseFile2Deletion()
-    {
-        confirmFile2Deletion.SetActive(false);
-    }
-    public void ShowFile3Deletion()
-    {
-        confirmFile3Deletion.SetActive(true);
-    }
-
-    public void CloseFile3Deletion()
-    {
-        confirmFile3Deletion.SetActive(false);
-    }
-
+    
     public void DeleteFile1()
     {
         if (File.Exists(SaveSystem.filePath1))
@@ -338,7 +154,6 @@ public class MainMenu : MonoBehaviour
             Debug.Log("Deleted file at " + SaveSystem.filePath1);
         }
         CheckFile1Button();
-        CloseFile1Deletion();
     }
 
     public void DeleteFile2()
@@ -349,7 +164,6 @@ public class MainMenu : MonoBehaviour
             Debug.Log("Deleted file at " + SaveSystem.filePath2);
         }
         CheckFile2Button();
-        CloseFile2Deletion();
     }
 
     public void DeleteFile3()
@@ -360,6 +174,36 @@ public class MainMenu : MonoBehaviour
             Debug.Log("Deleted file at " + SaveSystem.filePath3);
         }
         CheckFile3Button();
-        CloseFile3Deletion();
+    }
+
+    public void DeleteFile(int id)
+    {
+        switch (id)
+        {
+            case 0:
+                if (File.Exists(SaveSystem.filePath1))
+                {
+                    File.Delete(SaveSystem.filePath1);
+                    Debug.Log("Deleted file at " + SaveSystem.filePath1);
+                }
+                CheckFile1Button();
+                break;
+            case 1:
+                if (File.Exists(SaveSystem.filePath2))
+                {
+                    File.Delete(SaveSystem.filePath2);
+                    Debug.Log("Deleted file at " + SaveSystem.filePath2);
+                }
+                CheckFile2Button();
+                break;
+            case 2:
+                if (File.Exists(SaveSystem.filePath3))
+                {
+                    File.Delete(SaveSystem.filePath3);
+                    Debug.Log("Deleted file at " + SaveSystem.filePath3);
+                }
+                CheckFile3Button();
+                break;
+        }
     }
 }
