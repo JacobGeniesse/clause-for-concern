@@ -45,6 +45,11 @@ public class PhoneScreen : MonoBehaviour
         ShowCurrent();
     }
 
+    void Start()
+    {
+        GetComponentInParent<Canvas>().worldCamera = Camera.main;
+    }
+
     void OnDisable()
     {
         if (previousTab != null)
@@ -57,34 +62,6 @@ public class PhoneScreen : MonoBehaviour
         {
             nextTab.performed -= OnNext;
             nextTab.Disable();
-        }
-    }
-
-    void Update()
-    {
-        if (!Minimap.IsOpen)
-        {
-            return;
-        }
-
-        Button tab = CurrentTab();
-        if (tab != null && EventSystem.current != null
-            && EventSystem.current.currentSelectedGameObject != tab.gameObject)
-        {
-            EventSystem.current.SetSelectedGameObject(tab.gameObject);
-        }
-    }
-
-    Button CurrentTab()
-    {
-        switch (tabIndex)
-        {
-            case 1:
-                return tasksTab;
-            case 2:
-                return inventoryTab;
-            default:
-                return mapTab;
         }
     }
 
