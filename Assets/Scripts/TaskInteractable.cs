@@ -38,6 +38,10 @@ public class TaskInteractable : MonoBehaviour, IInteractable
             {
                 Debug.LogWarning("No FadeScreen with a CanvasGroup in scene! Tasks will complete without fading.");
             }
+            else
+            {
+                fadeScreen.blocksRaycasts = false;
+            }
         }
     }
 
@@ -74,25 +78,41 @@ public class TaskInteractable : MonoBehaviour, IInteractable
     {
         isFading = true;
         GameManager.instance.ModTime(0); // freeze game time
+        yield return Fade(1f);
+        yield return new WaitForSecondsRealtime(blackDuration);
+        IncrementTask();
+        yield return Fade(0f);
+        GameManager.instance.ModTime(1);
+        isFading = false;
+    }
+
+    IEnumerator Fade(float target)
+    {
+        float from = 0f;
+        if (fadeScreen != null)
+        {
+            from = fadeScreen.alpha;
+            fadeScreen.blocksRaycasts = true; // block clicks while the screen is up
+        }
+
         float t = 0f;
         while (t < fadeDuration)
         {
-            t += Time.unscaledDeltaTime; // adds the time since last frame, unscaled so it still counts while time is frozen
-            fadeScreen.alpha = t / fadeDuration; // turns elapsed time into 0-1 so the screen gets darker each frame 
-            yield return null; // waits one frame before looping again
-        }
-        fadeScreen.alpha = 1f;
-        yield return new WaitForSecondsRealtime(blackDuration);
-        IncrementTask();
-        t = 0f;
-        while(t < fadeDuration)
-        {
-            t += Time.unscaledDeltaTime;
-            fadeScreen.alpha = 1 - t / fadeDuration;
+            t += Time.unscaledDeltaTime; // unscaled so it still counts while time is frozen
+            if (fadeScreen != null)
+            {
+                fadeScreen.alpha = Mathf.Lerp(from, target, t / fadeDuration);
+            }
             yield return null;
         }
-        fadeScreen.alpha = 0f;
-        GameManager.instance.ModTime(1);
-        isFading = false;
+
+        if (fadeScreen != null)
+        {
+            fadeScreen.alpha = target;
+            if (target == 0f)
+            {
+                fadeScreen.blocksRaycasts = false;
+            }
+        }
     }
 }
