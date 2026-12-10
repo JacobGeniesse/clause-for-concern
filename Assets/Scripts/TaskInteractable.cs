@@ -11,7 +11,7 @@ public class TaskInteractable : MonoBehaviour, IInteractable
 
     private TaskManager taskManager;
 
-    private CanvasGroup fadeScreen; // black fade screen
+    [SerializeField] private CanvasGroup fadeScreen; // black fade screen
     [SerializeField] float fadeDuration = .5f; // fade duration 
     [SerializeField] float blackDuration = 1f; // how long the screen stays black
     private bool isFading = false;

@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         pause = masterList["Pause"];
+        pause.Enable();
 
         map = FindAnyObjectByType<Minimap>();
 
@@ -160,5 +161,10 @@ public class GameManager : MonoBehaviour
             playerInventory.SetKeyItemInventory(loadedData.keyItemInventory);
             Debug.Log("Data loaded successfully");
         }
+    }
+
+    public void DisablePause()
+    {
+        pause.Disable();    // Disable pausing when the player finishes the game
     }
 }

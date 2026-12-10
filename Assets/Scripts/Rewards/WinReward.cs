@@ -14,7 +14,9 @@ public class WinReward : MonoBehaviour, IReward
     public void Reward()
     {
         gameManager.ModTime(0);
+        gameManager.DisablePause();
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         winScreen.SetActive(true);
         Debug.Log("A winner is you");
     }
