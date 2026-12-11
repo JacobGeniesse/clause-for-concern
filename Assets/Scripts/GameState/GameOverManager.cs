@@ -7,6 +7,8 @@ public class GameOverManager : MonoBehaviour
 {
     public static GameOverManager instance;
 
+    private GameManager gameManager;
+
     void Awake()
     {
         if (instance == null)
@@ -20,6 +22,10 @@ public class GameOverManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        gameManager = GetComponent<GameManager>();
+    }
 
     [SerializeField] private AudioSource deathSound;
     [SerializeField] private AudioSource jumpscareSound;
@@ -47,6 +53,8 @@ public class GameOverManager : MonoBehaviour
     {
         yield return new WaitForSeconds(0.2f);
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        gameManager.DisablePause();
         gameOverCanvas.SetActive(true);
         GameManager.instance.ModTime(0);
     }
@@ -61,6 +69,8 @@ public class GameOverManager : MonoBehaviour
         yield return new WaitForSeconds(0.45f);
         jumpscareSound.Stop();
         Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        gameManager.DisablePause();
         gameOverCanvas.SetActive(true);
         GameManager.instance.ModTime(0);
     }
